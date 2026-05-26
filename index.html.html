@@ -1,0 +1,1775 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosso Casamento</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #C8707A;
+    --rose-light: #F5E6E8;
+    --rose-dark: #8B3F47;
+    --gold: #C9A96E;
+    --gold-light: #F9F2E7;
+    --cream: #FBF8F4;
+    --text: #2C1F20;
+    --text-muted: #7A6367;
+    --border: #E8D5D7;
+    --white: #FFFFFF;
+    --green: #5A8A6A;
+    --green-light: #EAF2EC;
+    --red-light: #FBE8EA;
+    --red: #C0505A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+  }
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--rose);
+    letter-spacing: 0.02em;
+  }
+  .logo span { color: var(--gold); font-style: italic; }
+  .countdown-pill {
+    background: var(--rose-light);
+    color: var(--rose-dark);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .countdown-pill strong { font-size: 1rem; }
+
+  /* NAV */
+  .nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    gap: 0;
+    padding: 0 2rem;
+  }
+  .nav-btn {
+    padding: 0.9rem 1.4rem;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-btn.active { color: var(--rose); border-bottom-color: var(--rose); }
+  .nav-btn:hover:not(.active) { color: var(--text); }
+  .nav-icon { font-size: 1rem; }
+
+  /* MAIN */
+  .main { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+  /* SECTIONS */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* PAGE TITLE */
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+  .page-subtitle {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+  }
+
+  /* CARDS */
+  .card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.25rem;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+
+  /* STAT CARDS */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .stat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.25rem 1.5rem;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+  .stat-value { font-size: 1.8rem; font-weight: 600; color: var(--text); line-height: 1; }
+  .stat-value.rose { color: var(--rose); }
+  .stat-value.gold { color: var(--gold); }
+  .stat-value.green { color: var(--green); }
+  .stat-value.red { color: var(--red); }
+  .stat-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
+
+  /* PROGRESS BAR */
+  .progress-wrap { margin: 0.75rem 0 0.25rem; }
+  .progress-label { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 6px; }
+  .progress-bar { height: 6px; background: var(--rose-light); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--rose), var(--gold)); border-radius: 99px; transition: width 0.5s ease; }
+
+  /* FORM ELEMENTS */
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-row-3 { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 1rem; }
+  .form-group:last-child { margin-bottom: 0; }
+  label { font-size: 0.8rem; font-weight: 500; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+  input[type="text"], input[type="number"], input[type="date"], input[type="email"], select, textarea {
+    padding: 0.65rem 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    background: var(--cream);
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--rose); background: var(--white); }
+  textarea { resize: vertical; min-height: 80px; }
+
+  /* BUTTONS */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.65rem 1.25rem;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: var(--rose); color: var(--white); }
+  .btn-primary:hover { background: var(--rose-dark); }
+  .btn-outline { background: var(--white); color: var(--rose); border: 1px solid var(--rose); }
+  .btn-outline:hover { background: var(--rose-light); }
+  .btn-sm { padding: 0.4rem 0.8rem; font-size: 0.78rem; border-radius: 8px; }
+  .btn-danger { background: var(--red-light); color: var(--red); }
+  .btn-danger:hover { background: #f5d0d3; }
+  .btn-success { background: var(--green-light); color: var(--green); }
+  .btn-success:hover { background: #d0e8d6; }
+
+  /* TABLES */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th { text-align: left; padding: 0.7rem 1rem; font-size: 0.75rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+  td { padding: 0.8rem 1rem; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: middle; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--cream); }
+
+  /* BADGE */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 500;
+  }
+  .badge-green { background: var(--green-light); color: var(--green); }
+  .badge-rose { background: var(--rose-light); color: var(--rose-dark); }
+  .badge-gold { background: var(--gold-light); color: #8B6A30; }
+  .badge-gray { background: #F2EFE8; color: #7A7060; }
+  .badge-red { background: var(--red-light); color: var(--red); }
+
+  /* CHECKLIST */
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: var(--rose);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .check-info { flex: 1; }
+  .check-title { font-weight: 500; font-size: 0.9rem; }
+  .check-title.done { text-decoration: line-through; color: var(--text-muted); }
+  .check-due { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+  .check-actions { display: flex; gap: 6px; align-items: center; }
+
+  /* DIVIDER */
+  .divider { height: 1px; background: var(--border); margin: 1.5rem 0; }
+
+  /* GRID 2COL */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; }
+
+  /* ORNAMENT */
+  .ornament {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-size: 1.5rem;
+    opacity: 0.6;
+    text-align: center;
+    margin: 0.5rem 0 1rem;
+  }
+
+  /* OVERVIEW HERO */
+  .hero-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--rose), var(--gold), var(--rose));
+  }
+  .hero-names {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--text);
+    margin-bottom: 0.25rem;
+  }
+  .hero-date { color: var(--text-muted); font-size: 0.95rem; }
+  .hearts { color: var(--rose); font-size: 1.2rem; margin: 0 0.5rem; }
+
+  /* CHART */
+  .pie-legend { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }
+  .pie-legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.82rem; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  /* EMPTY STATE */
+  .empty-state {
+    text-align: center;
+    padding: 2.5rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+  .empty-state .empty-icon { font-size: 2rem; margin-bottom: 0.5rem; opacity: 0.4; }
+
+  /* CATEGORY SECTION */
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.75rem 0 0.5rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--rose-dark);
+    border-bottom: 1px solid var(--rose-light);
+    margin-bottom: 0.5rem;
+  }
+
+  /* TOTAL ROW */
+  .total-row td { font-weight: 600; background: var(--cream); }
+
+  /* WISH LIST */
+  .wish-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .wish-item:last-child { border-bottom: none; }
+  .wish-img { width: 42px; height: 42px; background: var(--rose-light); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .wish-info { flex: 1; }
+  .wish-name { font-weight: 500; font-size: 0.9rem; }
+  .wish-price { font-size: 0.82rem; color: var(--text-muted); margin-top: 2px; }
+  .wish-status { display: flex; align-items: center; gap: 8px; }
+
+  /* NOTES */
+  .notes-area { background: var(--cream); border: 1px solid var(--border); border-radius: 12px; padding: 1rem; min-height: 120px; font-size: 0.9rem; line-height: 1.7; color: var(--text); outline: none; width: 100%; }
+
+  @media (max-width: 640px) {
+    .form-row, .form-row-3 { grid-template-columns: 1fr; }
+    .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .main { padding: 1rem; }
+    .hero-names { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <div class="logo">💍 <span>Nosso</span> Casamento</div>
+    <div style="display:flex;align-items:center;gap:0.75rem">
+      <span id="sync-indicator" style="font-size:0.78rem;font-weight:500">🔄 Conectando...</span>
+      <div class="countdown-pill">
+        ♥ Faltam <strong id="countdown-days">---</strong> dias
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('overview')">
+      <span class="nav-icon">🏠</span> Visão Geral
+    </button>
+    <button class="nav-btn" onclick="showSection('financeiro')">
+      <span class="nav-icon">💰</span> Financeiro
+    </button>
+    <button class="nav-btn" onclick="showSection('gastos')">
+      <span class="nav-icon">📋</span> Gastos
+    </button>
+    <button class="nav-btn" onclick="showSection('convidados')">
+      <span class="nav-icon">👥</span> Convidados
+    </button>
+    <button class="nav-btn" onclick="showSection('lista')">
+      <span class="nav-icon">🎁</span> Lista de Presentes
+    </button>
+    <button class="nav-btn" onclick="showSection('tarefas')">
+      <span class="nav-icon">✅</span> Tarefas
+    </button>
+    <button class="nav-btn" onclick="showSection('config')">
+      <span class="nav-icon">⚙️</span> Configurações
+    </button>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ===== VISÃO GERAL ===== -->
+<div id="overview" class="section active">
+  <div class="hero-card" id="hero">
+    <div class="ornament">~ com amor ~</div>
+    <div class="hero-names" id="hero-names">Ana <span class="hearts">♥</span> Carlos</div>
+    <div class="hero-date" id="hero-date">Data ainda não definida</div>
+  </div>
+
+  <div class="stats-grid" id="overview-stats">
+    <div class="stat-card">
+      <div class="stat-label">Orçamento Total</div>
+      <div class="stat-value rose" id="ov-orcamento">R$ 0</div>
+      <div class="stat-sub">definido para o casamento</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Já Gasto</div>
+      <div class="stat-value gold" id="ov-gasto">R$ 0</div>
+      <div class="stat-sub">comprometido até agora</div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>0%</span><span id="ov-gasto-pct">do orçamento</span></div>
+        <div class="progress-bar"><div class="progress-fill" id="ov-barra" style="width:0%"></div></div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Convidados</div>
+      <div class="stat-value rose" id="ov-convidados">0</div>
+      <div class="stat-sub"><span id="ov-confirmados">0</span> confirmados</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Tarefas</div>
+      <div class="stat-value green" id="ov-tarefas-ok">0</div>
+      <div class="stat-sub">de <span id="ov-tarefas-total">0</span> concluídas</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-title">📊 Gastos por Categoria</div>
+      <canvas id="chart-canvas" width="320" height="220"></canvas>
+      <div class="pie-legend" id="pie-legend"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">✅ Próximas Tarefas</div>
+      <div id="ov-proximas-tarefas">
+        <div class="empty-state"><div class="empty-icon">📝</div>Nenhuma tarefa cadastrada</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== FINANCEIRO ===== -->
+<div id="financeiro" class="section">
+  <h1 class="page-title">Planejamento Financeiro</h1>
+  <p class="page-subtitle">Gerencie o orçamento e acompanhe as contribuições</p>
+
+  <!-- DESAFIO 200 DEPOSITOS -->
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem">
+      <div>
+        <div class="card-title" style="margin-bottom:0.15rem">&#127968; Desafio dos 200 Depositos na Poupanca</div>
+        <div style="font-size:0.82rem;color:var(--text-muted)">Marque cada deposito realizado — cada numero vale aquele valor em reais</div>
+      </div>
+
+    </div>
+
+    <div style="display:flex;gap:2rem;flex-wrap:wrap;margin-bottom:1.25rem">
+      <div>
+        <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em">Depositos feitos</div>
+        <div style="font-size:1.6rem;font-weight:600;color:var(--rose)" id="des-feitos">0 / 200</div>
+      </div>
+      <div>
+        <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em">Total guardado</div>
+        <div style="font-size:1.6rem;font-weight:600;color:var(--green)" id="des-guardado">R$ 0,00</div>
+      </div>
+      <div>
+        <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em">Meta total</div>
+        <div style="font-size:1.6rem;font-weight:600;color:var(--gold)" id="des-meta-label">R$ 20.100,00</div>
+      </div>
+      <div>
+        <div style="font-size:0.75rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em">Falta guardar</div>
+        <div style="font-size:1.6rem;font-weight:600;color:var(--text-muted)" id="des-falta">R$ 20.100,00</div>
+      </div>
+    </div>
+
+    <div style="margin-bottom:1.25rem">
+      <div style="display:flex;justify-content:space-between;font-size:0.8rem;color:var(--text-muted);margin-bottom:6px">
+        <span>Progresso</span><span id="des-pct">0%</span>
+      </div>
+      <div class="progress-bar" style="height:12px">
+        <div class="progress-fill" id="des-bar" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div style="font-size:0.78rem;color:var(--text-muted);margin-bottom:1rem">
+      &#128161; Clique nos numeros para marcar como depositado. Cada numero representa o valor em reais daquele deposito (deposito 1 = R$1, deposito 50 = R$50, etc).
+    </div>
+
+    <div id="desafio-grid" style="display:grid;grid-template-columns:repeat(10,1fr);gap:5px;">
+    <button onclick="toggleDesafio(1)" id="db-1" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">1</button>
+    <button onclick="toggleDesafio(2)" id="db-2" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">2</button>
+    <button onclick="toggleDesafio(3)" id="db-3" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">3</button>
+    <button onclick="toggleDesafio(4)" id="db-4" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">4</button>
+    <button onclick="toggleDesafio(5)" id="db-5" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">5</button>
+    <button onclick="toggleDesafio(6)" id="db-6" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">6</button>
+    <button onclick="toggleDesafio(7)" id="db-7" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">7</button>
+    <button onclick="toggleDesafio(8)" id="db-8" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">8</button>
+    <button onclick="toggleDesafio(9)" id="db-9" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">9</button>
+    <button onclick="toggleDesafio(10)" id="db-10" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">10</button>
+    <button onclick="toggleDesafio(11)" id="db-11" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">11</button>
+    <button onclick="toggleDesafio(12)" id="db-12" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">12</button>
+    <button onclick="toggleDesafio(13)" id="db-13" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">13</button>
+    <button onclick="toggleDesafio(14)" id="db-14" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">14</button>
+    <button onclick="toggleDesafio(15)" id="db-15" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">15</button>
+    <button onclick="toggleDesafio(16)" id="db-16" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">16</button>
+    <button onclick="toggleDesafio(17)" id="db-17" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">17</button>
+    <button onclick="toggleDesafio(18)" id="db-18" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">18</button>
+    <button onclick="toggleDesafio(19)" id="db-19" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">19</button>
+    <button onclick="toggleDesafio(20)" id="db-20" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">20</button>
+    <button onclick="toggleDesafio(21)" id="db-21" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">21</button>
+    <button onclick="toggleDesafio(22)" id="db-22" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">22</button>
+    <button onclick="toggleDesafio(23)" id="db-23" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">23</button>
+    <button onclick="toggleDesafio(24)" id="db-24" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">24</button>
+    <button onclick="toggleDesafio(25)" id="db-25" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">25</button>
+    <button onclick="toggleDesafio(26)" id="db-26" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">26</button>
+    <button onclick="toggleDesafio(27)" id="db-27" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">27</button>
+    <button onclick="toggleDesafio(28)" id="db-28" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">28</button>
+    <button onclick="toggleDesafio(29)" id="db-29" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">29</button>
+    <button onclick="toggleDesafio(30)" id="db-30" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">30</button>
+    <button onclick="toggleDesafio(31)" id="db-31" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">31</button>
+    <button onclick="toggleDesafio(32)" id="db-32" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">32</button>
+    <button onclick="toggleDesafio(33)" id="db-33" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">33</button>
+    <button onclick="toggleDesafio(34)" id="db-34" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">34</button>
+    <button onclick="toggleDesafio(35)" id="db-35" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">35</button>
+    <button onclick="toggleDesafio(36)" id="db-36" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">36</button>
+    <button onclick="toggleDesafio(37)" id="db-37" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">37</button>
+    <button onclick="toggleDesafio(38)" id="db-38" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">38</button>
+    <button onclick="toggleDesafio(39)" id="db-39" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">39</button>
+    <button onclick="toggleDesafio(40)" id="db-40" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">40</button>
+    <button onclick="toggleDesafio(41)" id="db-41" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">41</button>
+    <button onclick="toggleDesafio(42)" id="db-42" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">42</button>
+    <button onclick="toggleDesafio(43)" id="db-43" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">43</button>
+    <button onclick="toggleDesafio(44)" id="db-44" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">44</button>
+    <button onclick="toggleDesafio(45)" id="db-45" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">45</button>
+    <button onclick="toggleDesafio(46)" id="db-46" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">46</button>
+    <button onclick="toggleDesafio(47)" id="db-47" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">47</button>
+    <button onclick="toggleDesafio(48)" id="db-48" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">48</button>
+    <button onclick="toggleDesafio(49)" id="db-49" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">49</button>
+    <button onclick="toggleDesafio(50)" id="db-50" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">50</button>
+    <button onclick="toggleDesafio(51)" id="db-51" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">51</button>
+    <button onclick="toggleDesafio(52)" id="db-52" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">52</button>
+    <button onclick="toggleDesafio(53)" id="db-53" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">53</button>
+    <button onclick="toggleDesafio(54)" id="db-54" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">54</button>
+    <button onclick="toggleDesafio(55)" id="db-55" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">55</button>
+    <button onclick="toggleDesafio(56)" id="db-56" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">56</button>
+    <button onclick="toggleDesafio(57)" id="db-57" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">57</button>
+    <button onclick="toggleDesafio(58)" id="db-58" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">58</button>
+    <button onclick="toggleDesafio(59)" id="db-59" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">59</button>
+    <button onclick="toggleDesafio(60)" id="db-60" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">60</button>
+    <button onclick="toggleDesafio(61)" id="db-61" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">61</button>
+    <button onclick="toggleDesafio(62)" id="db-62" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">62</button>
+    <button onclick="toggleDesafio(63)" id="db-63" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">63</button>
+    <button onclick="toggleDesafio(64)" id="db-64" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">64</button>
+    <button onclick="toggleDesafio(65)" id="db-65" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">65</button>
+    <button onclick="toggleDesafio(66)" id="db-66" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">66</button>
+    <button onclick="toggleDesafio(67)" id="db-67" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">67</button>
+    <button onclick="toggleDesafio(68)" id="db-68" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">68</button>
+    <button onclick="toggleDesafio(69)" id="db-69" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">69</button>
+    <button onclick="toggleDesafio(70)" id="db-70" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">70</button>
+    <button onclick="toggleDesafio(71)" id="db-71" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">71</button>
+    <button onclick="toggleDesafio(72)" id="db-72" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">72</button>
+    <button onclick="toggleDesafio(73)" id="db-73" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">73</button>
+    <button onclick="toggleDesafio(74)" id="db-74" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">74</button>
+    <button onclick="toggleDesafio(75)" id="db-75" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">75</button>
+    <button onclick="toggleDesafio(76)" id="db-76" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">76</button>
+    <button onclick="toggleDesafio(77)" id="db-77" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">77</button>
+    <button onclick="toggleDesafio(78)" id="db-78" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">78</button>
+    <button onclick="toggleDesafio(79)" id="db-79" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">79</button>
+    <button onclick="toggleDesafio(80)" id="db-80" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">80</button>
+    <button onclick="toggleDesafio(81)" id="db-81" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">81</button>
+    <button onclick="toggleDesafio(82)" id="db-82" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">82</button>
+    <button onclick="toggleDesafio(83)" id="db-83" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">83</button>
+    <button onclick="toggleDesafio(84)" id="db-84" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">84</button>
+    <button onclick="toggleDesafio(85)" id="db-85" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">85</button>
+    <button onclick="toggleDesafio(86)" id="db-86" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">86</button>
+    <button onclick="toggleDesafio(87)" id="db-87" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">87</button>
+    <button onclick="toggleDesafio(88)" id="db-88" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">88</button>
+    <button onclick="toggleDesafio(89)" id="db-89" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">89</button>
+    <button onclick="toggleDesafio(90)" id="db-90" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">90</button>
+    <button onclick="toggleDesafio(91)" id="db-91" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">91</button>
+    <button onclick="toggleDesafio(92)" id="db-92" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">92</button>
+    <button onclick="toggleDesafio(93)" id="db-93" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">93</button>
+    <button onclick="toggleDesafio(94)" id="db-94" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">94</button>
+    <button onclick="toggleDesafio(95)" id="db-95" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">95</button>
+    <button onclick="toggleDesafio(96)" id="db-96" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">96</button>
+    <button onclick="toggleDesafio(97)" id="db-97" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">97</button>
+    <button onclick="toggleDesafio(98)" id="db-98" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">98</button>
+    <button onclick="toggleDesafio(99)" id="db-99" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">99</button>
+    <button onclick="toggleDesafio(100)" id="db-100" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">100</button>
+    <button onclick="toggleDesafio(101)" id="db-101" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">101</button>
+    <button onclick="toggleDesafio(102)" id="db-102" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">102</button>
+    <button onclick="toggleDesafio(103)" id="db-103" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">103</button>
+    <button onclick="toggleDesafio(104)" id="db-104" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">104</button>
+    <button onclick="toggleDesafio(105)" id="db-105" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">105</button>
+    <button onclick="toggleDesafio(106)" id="db-106" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">106</button>
+    <button onclick="toggleDesafio(107)" id="db-107" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">107</button>
+    <button onclick="toggleDesafio(108)" id="db-108" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">108</button>
+    <button onclick="toggleDesafio(109)" id="db-109" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">109</button>
+    <button onclick="toggleDesafio(110)" id="db-110" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">110</button>
+    <button onclick="toggleDesafio(111)" id="db-111" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">111</button>
+    <button onclick="toggleDesafio(112)" id="db-112" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">112</button>
+    <button onclick="toggleDesafio(113)" id="db-113" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">113</button>
+    <button onclick="toggleDesafio(114)" id="db-114" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">114</button>
+    <button onclick="toggleDesafio(115)" id="db-115" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">115</button>
+    <button onclick="toggleDesafio(116)" id="db-116" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">116</button>
+    <button onclick="toggleDesafio(117)" id="db-117" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">117</button>
+    <button onclick="toggleDesafio(118)" id="db-118" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">118</button>
+    <button onclick="toggleDesafio(119)" id="db-119" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">119</button>
+    <button onclick="toggleDesafio(120)" id="db-120" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">120</button>
+    <button onclick="toggleDesafio(121)" id="db-121" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">121</button>
+    <button onclick="toggleDesafio(122)" id="db-122" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">122</button>
+    <button onclick="toggleDesafio(123)" id="db-123" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">123</button>
+    <button onclick="toggleDesafio(124)" id="db-124" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">124</button>
+    <button onclick="toggleDesafio(125)" id="db-125" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">125</button>
+    <button onclick="toggleDesafio(126)" id="db-126" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">126</button>
+    <button onclick="toggleDesafio(127)" id="db-127" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">127</button>
+    <button onclick="toggleDesafio(128)" id="db-128" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">128</button>
+    <button onclick="toggleDesafio(129)" id="db-129" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">129</button>
+    <button onclick="toggleDesafio(130)" id="db-130" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">130</button>
+    <button onclick="toggleDesafio(131)" id="db-131" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">131</button>
+    <button onclick="toggleDesafio(132)" id="db-132" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">132</button>
+    <button onclick="toggleDesafio(133)" id="db-133" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">133</button>
+    <button onclick="toggleDesafio(134)" id="db-134" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">134</button>
+    <button onclick="toggleDesafio(135)" id="db-135" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">135</button>
+    <button onclick="toggleDesafio(136)" id="db-136" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">136</button>
+    <button onclick="toggleDesafio(137)" id="db-137" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">137</button>
+    <button onclick="toggleDesafio(138)" id="db-138" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">138</button>
+    <button onclick="toggleDesafio(139)" id="db-139" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">139</button>
+    <button onclick="toggleDesafio(140)" id="db-140" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">140</button>
+    <button onclick="toggleDesafio(141)" id="db-141" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">141</button>
+    <button onclick="toggleDesafio(142)" id="db-142" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">142</button>
+    <button onclick="toggleDesafio(143)" id="db-143" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">143</button>
+    <button onclick="toggleDesafio(144)" id="db-144" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">144</button>
+    <button onclick="toggleDesafio(145)" id="db-145" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">145</button>
+    <button onclick="toggleDesafio(146)" id="db-146" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">146</button>
+    <button onclick="toggleDesafio(147)" id="db-147" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">147</button>
+    <button onclick="toggleDesafio(148)" id="db-148" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">148</button>
+    <button onclick="toggleDesafio(149)" id="db-149" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">149</button>
+    <button onclick="toggleDesafio(150)" id="db-150" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">150</button>
+    <button onclick="toggleDesafio(151)" id="db-151" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">151</button>
+    <button onclick="toggleDesafio(152)" id="db-152" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">152</button>
+    <button onclick="toggleDesafio(153)" id="db-153" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">153</button>
+    <button onclick="toggleDesafio(154)" id="db-154" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">154</button>
+    <button onclick="toggleDesafio(155)" id="db-155" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">155</button>
+    <button onclick="toggleDesafio(156)" id="db-156" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">156</button>
+    <button onclick="toggleDesafio(157)" id="db-157" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">157</button>
+    <button onclick="toggleDesafio(158)" id="db-158" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">158</button>
+    <button onclick="toggleDesafio(159)" id="db-159" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">159</button>
+    <button onclick="toggleDesafio(160)" id="db-160" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">160</button>
+    <button onclick="toggleDesafio(161)" id="db-161" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">161</button>
+    <button onclick="toggleDesafio(162)" id="db-162" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">162</button>
+    <button onclick="toggleDesafio(163)" id="db-163" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">163</button>
+    <button onclick="toggleDesafio(164)" id="db-164" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">164</button>
+    <button onclick="toggleDesafio(165)" id="db-165" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">165</button>
+    <button onclick="toggleDesafio(166)" id="db-166" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">166</button>
+    <button onclick="toggleDesafio(167)" id="db-167" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">167</button>
+    <button onclick="toggleDesafio(168)" id="db-168" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">168</button>
+    <button onclick="toggleDesafio(169)" id="db-169" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">169</button>
+    <button onclick="toggleDesafio(170)" id="db-170" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">170</button>
+    <button onclick="toggleDesafio(171)" id="db-171" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">171</button>
+    <button onclick="toggleDesafio(172)" id="db-172" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">172</button>
+    <button onclick="toggleDesafio(173)" id="db-173" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">173</button>
+    <button onclick="toggleDesafio(174)" id="db-174" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">174</button>
+    <button onclick="toggleDesafio(175)" id="db-175" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">175</button>
+    <button onclick="toggleDesafio(176)" id="db-176" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">176</button>
+    <button onclick="toggleDesafio(177)" id="db-177" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">177</button>
+    <button onclick="toggleDesafio(178)" id="db-178" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">178</button>
+    <button onclick="toggleDesafio(179)" id="db-179" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">179</button>
+    <button onclick="toggleDesafio(180)" id="db-180" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">180</button>
+    <button onclick="toggleDesafio(181)" id="db-181" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">181</button>
+    <button onclick="toggleDesafio(182)" id="db-182" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">182</button>
+    <button onclick="toggleDesafio(183)" id="db-183" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">183</button>
+    <button onclick="toggleDesafio(184)" id="db-184" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">184</button>
+    <button onclick="toggleDesafio(185)" id="db-185" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">185</button>
+    <button onclick="toggleDesafio(186)" id="db-186" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">186</button>
+    <button onclick="toggleDesafio(187)" id="db-187" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">187</button>
+    <button onclick="toggleDesafio(188)" id="db-188" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">188</button>
+    <button onclick="toggleDesafio(189)" id="db-189" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">189</button>
+    <button onclick="toggleDesafio(190)" id="db-190" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">190</button>
+    <button onclick="toggleDesafio(191)" id="db-191" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">191</button>
+    <button onclick="toggleDesafio(192)" id="db-192" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">192</button>
+    <button onclick="toggleDesafio(193)" id="db-193" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">193</button>
+    <button onclick="toggleDesafio(194)" id="db-194" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">194</button>
+    <button onclick="toggleDesafio(195)" id="db-195" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">195</button>
+    <button onclick="toggleDesafio(196)" id="db-196" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">196</button>
+    <button onclick="toggleDesafio(197)" id="db-197" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">197</button>
+    <button onclick="toggleDesafio(198)" id="db-198" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">198</button>
+    <button onclick="toggleDesafio(199)" id="db-199" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">199</button>
+    <button onclick="toggleDesafio(200)" id="db-200" style="width:100%;min-height:36px;border:1.5px solid #E8D5D7;border-radius:8px;background:#FFFFFF;color:#2C1F20;font-size:clamp(0.6rem,1.3vw,0.82rem);font-weight:400;cursor:pointer;transition:all 0.15s;padding:4px 2px;">200</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== GASTOS ===== -->
+<div id="gastos" class="section">
+  <h1 class="page-title">Controle de Gastos</h1>
+  <p class="page-subtitle">Registre e acompanhe todos os gastos do casamento</p>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total Gasto</div>
+      <div class="stat-value rose" id="gas-total">R$ 0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Pago</div>
+      <div class="stat-value green" id="gas-pago">R$ 0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">A Pagar</div>
+      <div class="stat-value gold" id="gas-pendente">R$ 0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Saldo Restante</div>
+      <div class="stat-value" id="gas-saldo">R$ 0</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">➕ Novo Gasto</div>
+    <div class="form-row-3">
+      <div class="form-group">
+        <label>Descrição</label>
+        <input type="text" id="gas-desc" placeholder="Ex: Buffet, Flores, Vestido...">
+      </div>
+      <div class="form-group">
+        <label>Categoria</label>
+        <select id="gas-cat">
+          <option value="Venue">Venue / Espaço</option>
+          <option value="Buffet">Buffet / Comida</option>
+          <option value="Decoração">Decoração</option>
+          <option value="Vestuário">Vestuário</option>
+          <option value="Foto e Vídeo">Foto e Vídeo</option>
+          <option value="Música">Música / DJ</option>
+          <option value="Transporte">Transporte</option>
+          <option value="Convites">Convites</option>
+          <option value="Lua de Mel">Lua de Mel</option>
+          <option value="Alianças">Alianças</option>
+          <option value="Beleza">Beleza / Cerimonialista</option>
+          <option value="Outros">Outros</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Valor (R$)</label>
+        <input type="number" id="gas-valor" placeholder="0,00" min="0" step="0.01">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Fornecedor</label>
+        <input type="text" id="gas-fornecedor" placeholder="Nome do fornecedor">
+      </div>
+      <div class="form-group">
+        <label>Data de Vencimento</label>
+        <input type="date" id="gas-vencimento">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Status</label>
+        <select id="gas-status">
+          <option value="pendente">Pendente</option>
+          <option value="pago">Pago</option>
+          <option value="parcial">Parcialmente Pago</option>
+          <option value="sinal">Sinal Pago</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Observação</label>
+        <input type="text" id="gas-obs" placeholder="Notas adicionais...">
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="addGasto()">+ Registrar Gasto</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 Todos os Gastos</div>
+    <div style="margin-bottom:1rem;display:flex;gap:0.75rem;flex-wrap:wrap">
+      <select id="gas-filtro-cat" onchange="renderGastos()" style="font-size:0.83rem;padding:6px 10px">
+        <option value="">Todas as categorias</option>
+        <option value="Venue">Venue</option>
+        <option value="Buffet">Buffet</option>
+        <option value="Decoração">Decoração</option>
+        <option value="Vestuário">Vestuário</option>
+        <option value="Foto e Vídeo">Foto e Vídeo</option>
+        <option value="Música">Música</option>
+        <option value="Transporte">Transporte</option>
+        <option value="Convites">Convites</option>
+        <option value="Lua de Mel">Lua de Mel</option>
+        <option value="Alianças">Alianças</option>
+        <option value="Beleza">Beleza</option>
+        <option value="Outros">Outros</option>
+      </select>
+      <select id="gas-filtro-status" onchange="renderGastos()" style="font-size:0.83rem;padding:6px 10px">
+        <option value="">Todos os status</option>
+        <option value="pago">Pago</option>
+        <option value="pendente">Pendente</option>
+        <option value="parcial">Parcial</option>
+        <option value="sinal">Sinal</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Descrição</th><th>Categoria</th><th>Fornecedor</th><th>Vencimento</th><th>Valor</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody id="gastos-tbody">
+          <tr><td colspan="7"><div class="empty-state">Nenhum gasto registrado</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONVIDADOS ===== -->
+<div id="convidados" class="section">
+  <h1 class="page-title">Lista de Convidados</h1>
+  <p class="page-subtitle">Gerencie os convites e confirmações de presença</p>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total Convidados</div>
+      <div class="stat-value rose" id="conv-total">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Confirmados</div>
+      <div class="stat-value green" id="conv-confirmados">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Aguardando</div>
+      <div class="stat-value gold" id="conv-aguardando">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Recusados</div>
+      <div class="stat-value red" id="conv-recusados">0</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">➕ Adicionar Convidado</div>
+    <div class="form-row-3">
+      <div class="form-group">
+        <label>Nome Completo</label>
+        <input type="text" id="conv-nome" placeholder="Nome do convidado">
+      </div>
+      <div class="form-group">
+        <label>Contato (tel/email)</label>
+        <input type="text" id="conv-contato" placeholder="(00) 00000-0000">
+      </div>
+      <div class="form-group">
+        <label>Grupo / Família</label>
+        <select id="conv-grupo">
+          <option value="Família Noiva">Família da Noiva</option>
+          <option value="Família Noivo">Família do Noivo</option>
+          <option value="Amigos Noiva">Amigos da Noiva</option>
+          <option value="Amigos Noivo">Amigos do Noivo</option>
+          <option value="Trabalho">Trabalho</option>
+          <option value="Outros">Outros</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Acompanhante</label>
+        <select id="conv-acomp">
+          <option value="0">Sem acompanhante</option>
+          <option value="1">Com 1 acompanhante</option>
+          <option value="2">Com 2 acompanhantes</option>
+          <option value="3">Com 3 acompanhantes</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Status</label>
+        <select id="conv-status">
+          <option value="aguardando">Aguardando Confirmação</option>
+          <option value="confirmado">Confirmado</option>
+          <option value="recusado">Recusou</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn btn-primary" onclick="addConvidado()">+ Adicionar Convidado</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">👥 Lista Completa</div>
+    <div style="margin-bottom:1rem;display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center">
+      <input type="text" id="conv-busca" placeholder="🔍 Buscar convidado..." oninput="renderConvidados()" style="max-width:250px">
+      <select id="conv-filtro-grupo" onchange="renderConvidados()" style="font-size:0.83rem;padding:6px 10px">
+        <option value="">Todos os grupos</option>
+        <option value="Família Noiva">Família da Noiva</option>
+        <option value="Família Noivo">Família do Noivo</option>
+        <option value="Amigos Noiva">Amigos da Noiva</option>
+        <option value="Amigos Noivo">Amigos do Noivo</option>
+        <option value="Trabalho">Trabalho</option>
+        <option value="Outros">Outros</option>
+      </select>
+      <select id="conv-filtro-status" onchange="renderConvidados()" style="font-size:0.83rem;padding:6px 10px">
+        <option value="">Todos</option>
+        <option value="confirmado">Confirmados</option>
+        <option value="aguardando">Aguardando</option>
+        <option value="recusado">Recusados</option>
+      </select>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Nome</th><th>Contato</th><th>Grupo</th><th>Acomp.</th><th>Status</th><th></th></tr>
+        </thead>
+        <tbody id="conv-tbody">
+          <tr><td colspan="6"><div class="empty-state">Nenhum convidado adicionado</div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LISTA DE PRESENTES ===== -->
+<div id="lista" class="section">
+  <h1 class="page-title">Lista de Presentes</h1>
+  <p class="page-subtitle">Organize os presentes desejados e acompanhe os recebidos</p>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total na Lista</div>
+      <div class="stat-value rose" id="pres-total">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Já Recebidos</div>
+      <div class="stat-value green" id="pres-recebidos">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Reservados</div>
+      <div class="stat-value gold" id="pres-reservados">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Valor Total</div>
+      <div class="stat-value rose" id="pres-valor">R$ 0</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">➕ Adicionar Presente</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nome do Presente</label>
+        <input type="text" id="pres-nome" placeholder="Ex: Jogo de Panelas, Batedeira...">
+      </div>
+      <div class="form-group">
+        <label>Categoria</label>
+        <select id="pres-cat">
+          <option value="Cozinha">Cozinha</option>
+          <option value="Casa">Casa</option>
+          <option value="Cama, Mesa, Banho">Cama, Mesa, Banho</option>
+          <option value="Eletrodoméstico">Eletrodoméstico</option>
+          <option value="Decoração">Decoração</option>
+          <option value="Lazer">Lazer</option>
+          <option value="Outros">Outros</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Valor Estimado (R$)</label>
+        <input type="number" id="pres-valor-input" placeholder="0,00" min="0" step="0.01">
+      </div>
+      <div class="form-group">
+        <label>Link (opcional)</label>
+        <input type="text" id="pres-link" placeholder="https://...">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Observação</label>
+      <input type="text" id="pres-obs" placeholder="Cor, tamanho, marca específica...">
+    </div>
+    <button class="btn btn-primary" onclick="addPresente()">+ Adicionar à Lista</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🎁 Minha Lista</div>
+    <div id="presentes-list">
+      <div class="empty-state"><div class="empty-icon">🎁</div>Nenhum presente na lista</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TAREFAS ===== -->
+<div id="tarefas" class="section">
+  <h1 class="page-title">Lista de Tarefas</h1>
+  <p class="page-subtitle">Acompanhe tudo que precisa ser feito antes do grande dia</p>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total de Tarefas</div>
+      <div class="stat-value rose" id="tar-total">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Concluídas</div>
+      <div class="stat-value green" id="tar-feitas">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Pendentes</div>
+      <div class="stat-value gold" id="tar-pendentes">0</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Progresso</div>
+      <div class="stat-value rose" id="tar-pct">0%</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">➕ Nova Tarefa</div>
+    <div class="form-row-3">
+      <div class="form-group">
+        <label>Tarefa</label>
+        <input type="text" id="tar-nome" placeholder="O que precisa ser feito?">
+      </div>
+      <div class="form-group">
+        <label>Categoria</label>
+        <select id="tar-cat">
+          <option value="📍 Venue">📍 Venue</option>
+          <option value="🍽 Buffet">🍽 Buffet</option>
+          <option value="💐 Decoração">💐 Decoração</option>
+          <option value="👗 Vestuário">👗 Vestuário</option>
+          <option value="📸 Foto e Vídeo">📸 Foto e Vídeo</option>
+          <option value="💌 Convites">💌 Convites</option>
+          <option value="💒 Cerimônia">💒 Cerimônia</option>
+          <option value="🏖 Lua de Mel">🏖 Lua de Mel</option>
+          <option value="📋 Burocracia">📋 Burocracia</option>
+          <option value="🎵 Música">🎵 Música</option>
+          <option value="✈️ Transporte">✈️ Transporte</option>
+          <option value="💈 Beleza">💈 Beleza</option>
+          <option value="📦 Outros">📦 Outros</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Data Limite</label>
+        <input type="date" id="tar-data">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Observações</label>
+      <input type="text" id="tar-obs" placeholder="Detalhes adicionais...">
+    </div>
+    <div style="display:flex;gap:0.75rem;align-items:center">
+      <button class="btn btn-primary" onclick="addTarefa()">+ Adicionar Tarefa</button>
+      <button class="btn btn-outline" onclick="adicionarTarefasPadrao()">✨ Carregar modelo completo</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📋 Todas as Tarefas</div>
+    <div style="margin-bottom:1rem;display:flex;gap:0.75rem;flex-wrap:wrap;align-items:center">
+      <select id="tar-filtro" onchange="renderTarefas()" style="font-size:0.83rem;padding:6px 10px">
+        <option value="">Todas</option>
+        <option value="pendente">Pendentes</option>
+        <option value="feita">Concluídas</option>
+      </select>
+    </div>
+    <div id="tarefas-list">
+      <div class="empty-state"><div class="empty-icon">✅</div>Nenhuma tarefa. Clique em "Carregar modelo completo" para começar!</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONFIGURAÇÕES ===== -->
+<div id="config" class="section">
+  <h1 class="page-title">Configurações</h1>
+  <p class="page-subtitle">Personalize os dados do casamento</p>
+
+  <div class="card">
+    <div class="card-title">💍 Dados do Casal</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nome da Noiva</label>
+        <input type="text" id="cfg-noiva" placeholder="Nome da noiva">
+      </div>
+      <div class="form-group">
+        <label>Nome do Noivo</label>
+        <input type="text" id="cfg-noivo" placeholder="Nome do noivo">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Data do Casamento</label>
+        <input type="date" id="cfg-data">
+      </div>
+      <div class="form-group">
+        <label>Local</label>
+        <input type="text" id="cfg-local" placeholder="Cidade / Espaço">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Orçamento Total (R$)</label>
+      <input type="number" id="cfg-orcamento" placeholder="0,00" min="0" step="100">
+    </div>
+    <button class="btn btn-primary" onclick="salvarConfig()">💾 Salvar Configurações</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📝 Anotações Livres</div>
+    <div contenteditable="true" class="notes-area" id="notas" placeholder="Espaço livre para anotações, ideias e inspirações..."
+      oninput="saveNotes()">(Clique aqui para escrever anotações livres...)</div>
+  </div>
+
+</div>
+
+</main>
+
+<script type="module">
+// ========= FIREBASE =========
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBCw-JIQTLr9xMQjXO_eeriUWt8JAKt4b8",
+  authDomain: "casamento-042028.firebaseapp.com",
+  projectId: "casamento-042028",
+  storageBucket: "casamento-042028.firebasestorage.app",
+  messagingSenderId: "292269679496",
+  appId: "1:292269679496:web:3862ee2f257f1d70f6903d"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const DOC_REF = doc(db, "casamento", "dados");
+
+// ========= DATA =========
+let state = {
+  config: { noiva: 'Evyllyn', noivo: 'José', data: '', local: '', orcamento: 0 },
+  receitas: [],
+  gastos: [],
+  convidados: [],
+  presentes: [],
+  tarefas: [],
+  notas: '',
+  desafio: []
+};
+
+let saving = false;
+async function save() {
+  if (saving) return;
+  saving = true;
+  try {
+    await setDoc(DOC_REF, state);
+  } catch(e) {
+    console.error("Erro ao salvar:", e);
+  }
+  saving = false;
+}
+
+function load() {
+  const indicator = document.getElementById('sync-indicator');
+  if (indicator) { indicator.textContent = '🔄 Conectando...'; indicator.style.color = 'var(--gold)'; }
+  onSnapshot(DOC_REF, (snap) => {
+    if (snap.exists()) {
+      const data = snap.data();
+      state = { ...state, ...data };
+      // ensure arrays
+      ['receitas','gastos','convidados','presentes','tarefas','desafio'].forEach(k => {
+        if (!Array.isArray(state[k])) state[k] = [];
+      });
+      if (!state.config) state.config = { noiva: 'Evyllyn', noivo: 'José', data: '', local: '', orcamento: 0 };
+    }
+    loadConfig();
+    updateAll();
+    if (indicator) { indicator.textContent = '🟢 Sincronizado'; indicator.style.color = 'var(--green)'; }
+  }, (error) => {
+    console.error("Erro Firebase:", error);
+    if (indicator) { indicator.textContent = '🔴 Sem conexão'; indicator.style.color = 'var(--red)'; }
+  });
+}
+
+// ========= NAV =========
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  updateAll();
+}
+
+// ========= COUNTDOWN =========
+function updateCountdown() {
+  const el = document.getElementById('countdown-days');
+  if (!state.config.data) { el.textContent = '?'; return; }
+  const diff = Math.ceil((new Date(state.config.data) - new Date()) / 86400000);
+  el.textContent = diff > 0 ? diff : 0;
+}
+
+// ========= CONFIG =========
+function salvarConfig() {
+  state.config.noiva = document.getElementById('cfg-noiva').value || 'Ana';
+  state.config.noivo = document.getElementById('cfg-noivo').value || 'Carlos';
+  state.config.data = document.getElementById('cfg-data').value;
+  state.config.local = document.getElementById('cfg-local').value;
+  state.config.orcamento = parseFloat(document.getElementById('cfg-orcamento').value) || 0;
+  save(); updateAll();
+  alert('Configurações salvas!');
+}
+
+function loadConfig() {
+  document.getElementById('cfg-noiva').value = state.config.noiva;
+  document.getElementById('cfg-noivo').value = state.config.noivo;
+  document.getElementById('cfg-data').value = state.config.data;
+  document.getElementById('cfg-local').value = state.config.local;
+  document.getElementById('cfg-orcamento').value = state.config.orcamento || '';
+  document.getElementById('notas').textContent = state.notas || '(Clique aqui para escrever anotações livres...)';
+}
+
+function saveNotes() {
+  state.notas = document.getElementById('notas').textContent;
+  save();
+}
+
+// ========= FORMAT =========
+function fmt(n) { return 'R$ ' + (n||0).toLocaleString('pt-BR', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+function fmtDate(d) { if(!d) return '-'; const p=d.split('-'); return p[2]+'/'+p[1]+'/'+p[0]; }
+function uid() { return Date.now().toString(36) + Math.random().toString(36).substr(2); }
+
+// ========= OVERVIEW =========
+function updateOverview() {
+  document.getElementById('hero-names').innerHTML =
+    state.config.noiva + ' <span class="hearts">♥</span> ' + state.config.noivo;
+  if (state.config.data) {
+    document.getElementById('hero-date').textContent =
+      fmtDate(state.config.data) + (state.config.local ? ' · ' + state.config.local : '');
+  }
+
+  const totalGasto = state.gastos.reduce((a,g) => a + (g.valor||0), 0);
+  const confirmados = state.convidados.filter(c => c.status === 'confirmado').length;
+  const tarefasOk = state.tarefas.filter(t => t.feita).length;
+
+  document.getElementById('ov-orcamento').textContent = fmt(state.config.orcamento);
+  document.getElementById('ov-gasto').textContent = fmt(totalGasto);
+  document.getElementById('ov-convidados').textContent = state.convidados.length;
+  document.getElementById('ov-confirmados').textContent = confirmados;
+  document.getElementById('ov-tarefas-ok').textContent = tarefasOk;
+  document.getElementById('ov-tarefas-total').textContent = state.tarefas.length;
+
+  const pct = state.config.orcamento > 0 ? Math.min(100, Math.round(totalGasto / state.config.orcamento * 100)) : 0;
+  document.getElementById('ov-barra').style.width = pct + '%';
+  document.getElementById('ov-gasto-pct').textContent = pct + '% do orçamento';
+
+  // Próximas tarefas
+  const pendentes = state.tarefas.filter(t => !t.feita).slice(0,5);
+  const el = document.getElementById('ov-proximas-tarefas');
+  if (!pendentes.length) {
+    el.innerHTML = '<div class="empty-state">🎉 Todas as tarefas concluídas!</div>';
+  } else {
+    el.innerHTML = pendentes.map(t => `
+      <div class="check-item">
+        <input type="checkbox" onchange="toggleTarefaOv('${t.id}',this.checked)">
+        <div class="check-info">
+          <div class="check-title">${t.nome}</div>
+          <div class="check-due">${t.cat}${t.data ? ' · ' + fmtDate(t.data) : ''}</div>
+        </div>
+      </div>`).join('');
+  }
+
+  // Chart
+  drawChart();
+}
+
+function toggleTarefaOv(id, v) {
+  const t = state.tarefas.find(x => x.id === id);
+  if (t) { t.feita = v; save(); updateAll(); }
+}
+
+// ========= CHART =========
+const CAT_COLORS = {
+  'Venue':'#C8707A','Buffet':'#C9A96E','Decoração':'#88B4A8','Vestuário':'#E8A87C',
+  'Foto e Vídeo':'#9B8BC4','Música':'#79C7A0','Transporte':'#C4A4B0','Convites':'#A8C4D4',
+  'Lua de Mel':'#D4B896','Alianças':'#B8D4A4','Beleza':'#D4A4B8','Outros':'#C4C4C4'
+};
+function drawChart() {
+  const canvas = document.getElementById('chart-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+
+  const cats = {};
+  state.gastos.forEach(g => { cats[g.categoria] = (cats[g.categoria]||0) + g.valor; });
+  const entries = Object.entries(cats).filter(([,v]) => v > 0);
+
+  if (!entries.length) {
+    ctx.fillStyle = '#C8707A'; ctx.font = '14px DM Sans'; ctx.textAlign = 'center';
+    ctx.fillText('Nenhum gasto registrado', W/2, H/2);
+    document.getElementById('pie-legend').innerHTML = '';
+    return;
+  }
+
+  const total = entries.reduce((a,[,v]) => a+v, 0);
+  let angle = -Math.PI/2;
+  const cx = W/2, cy = H/2, r = Math.min(W,H)/2 - 20;
+
+  entries.forEach(([cat, val]) => {
+    const slice = (val/total) * 2 * Math.PI;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, r, angle, angle+slice);
+    ctx.closePath();
+    ctx.fillStyle = CAT_COLORS[cat] || '#ccc';
+    ctx.fill();
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 2;
+    ctx.stroke();
+    angle += slice;
+  });
+
+  ctx.beginPath();
+  ctx.arc(cx, cy, r*0.55, 0, 2*Math.PI);
+  ctx.fillStyle = '#fff'; ctx.fill();
+  ctx.fillStyle = '#2C1F20'; ctx.font = 'bold 13px DM Sans'; ctx.textAlign = 'center';
+  ctx.fillText(fmt(total), cx, cy+5);
+
+  document.getElementById('pie-legend').innerHTML = entries.map(([cat,val]) =>
+    `<div class="pie-legend-item"><div class="legend-dot" style="background:${CAT_COLORS[cat]||'#ccc'}"></div>${cat}: ${Math.round(val/total*100)}%</div>`
+  ).join('');
+}
+
+// ========= FINANCEIRO =========
+function addReceita() {
+  const desc = document.getElementById('rec-desc').value.trim();
+  const valor = parseFloat(document.getElementById('rec-valor').value) || 0;
+  const data = document.getElementById('rec-data').value;
+  const origem = document.getElementById('rec-origem').value;
+  if (!desc || !valor) { alert('Preencha a descrição e o valor.'); return; }
+  state.receitas.push({ id: uid(), desc, valor, data, origem });
+  save(); renderReceitas(); updateAll();
+  document.getElementById('rec-desc').value = '';
+  document.getElementById('rec-valor').value = '';
+}
+
+function removeReceita(id) {
+  if (!confirm('Remover esta receita?')) return;
+  state.receitas = state.receitas.filter(r => r.id !== id);
+  save(); renderReceitas(); updateAll();
+}
+
+function renderReceitas() {
+  const tbody = document.getElementById('receitas-tbody');
+  if (!state.receitas.length) {
+    tbody.innerHTML = '<tr><td colspan="5"><div class="empty-state">Nenhuma receita cadastrada</div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = state.receitas.map(r => `
+    <tr>
+      <td>${r.desc}</td>
+      <td><span class="badge badge-green">${r.origem}</span></td>
+      <td>${fmtDate(r.data)}</td>
+      <td><strong>${fmt(r.valor)}</strong></td>
+      <td><button class="btn btn-danger btn-sm" onclick="removeReceita('${r.id}')">✕</button></td>
+    </tr>`).join('');
+}
+
+function updateFinanceiro() {
+  const arrecadado = state.receitas.reduce((a,r) => a + r.valor, 0);
+  const comprometido = state.gastos.reduce((a,g) => a + g.valor, 0);
+  const saldo = arrecadado - comprometido;
+  const orc = state.config.orcamento || 0;
+
+  document.getElementById('fin-orcamento').textContent = fmt(orc);
+  document.getElementById('fin-arrecadado').textContent = fmt(arrecadado);
+  document.getElementById('fin-comprometido').textContent = fmt(comprometido);
+  const sEl = document.getElementById('fin-saldo');
+  sEl.textContent = fmt(saldo);
+  sEl.className = 'stat-value ' + (saldo >= 0 ? 'green' : 'red');
+
+  const pArr = orc > 0 ? Math.min(100, Math.round(arrecadado/orc*100)) : 0;
+  const pComp = orc > 0 ? Math.min(100, Math.round(comprometido/orc*100)) : 0;
+  document.getElementById('fin-bar-arr').style.width = pArr+'%';
+  document.getElementById('fin-bar-comp').style.width = pComp+'%';
+  document.getElementById('fin-pct-arr').textContent = pArr+'%';
+  document.getElementById('fin-pct-comp').textContent = pComp+'%';
+}
+
+// ========= GASTOS =========
+function addGasto() {
+  const desc = document.getElementById('gas-desc').value.trim();
+  const valor = parseFloat(document.getElementById('gas-valor').value) || 0;
+  const categoria = document.getElementById('gas-cat').value;
+  const fornecedor = document.getElementById('gas-fornecedor').value.trim();
+  const vencimento = document.getElementById('gas-vencimento').value;
+  const status = document.getElementById('gas-status').value;
+  const obs = document.getElementById('gas-obs').value.trim();
+  if (!desc || !valor) { alert('Preencha a descrição e o valor.'); return; }
+  state.gastos.push({ id: uid(), desc, valor, categoria, fornecedor, vencimento, status, obs });
+  save(); renderGastos(); updateAll();
+  ['gas-desc','gas-valor','gas-fornecedor','gas-vencimento','gas-obs'].forEach(id => document.getElementById(id).value = '');
+}
+
+function removeGasto(id) {
+  if (!confirm('Remover este gasto?')) return;
+  state.gastos = state.gastos.filter(g => g.id !== id);
+  save(); renderGastos(); updateAll();
+}
+
+function toggleGastoStatus(id) {
+  const g = state.gastos.find(x => x.id === id);
+  if (!g) return;
+  g.status = g.status === 'pago' ? 'pendente' : 'pago';
+  save(); renderGastos(); updateAll();
+}
+
+function renderGastos() {
+  const tbody = document.getElementById('gastos-tbody');
+  const filtCat = document.getElementById('gas-filtro-cat').value;
+  const filtStatus = document.getElementById('gas-filtro-status').value;
+  let gastos = state.gastos;
+  if (filtCat) gastos = gastos.filter(g => g.categoria === filtCat);
+  if (filtStatus) gastos = gastos.filter(g => g.status === filtStatus);
+
+  if (!gastos.length) {
+    tbody.innerHTML = '<tr><td colspan="7"><div class="empty-state">Nenhum gasto encontrado</div></td></tr>';
+    return;
+  }
+  const badges = {pago:'badge-green',pendente:'badge-gold',parcial:'badge-rose',sinal:'badge-gray'};
+  const labels = {pago:'Pago',pendente:'Pendente',parcial:'Parcial',sinal:'Sinal Pago'};
+  tbody.innerHTML = gastos.map(g => `
+    <tr>
+      <td><strong>${g.desc}</strong>${g.obs ? '<br><span style="font-size:0.78rem;color:var(--text-muted)">' + g.obs + '</span>' : ''}</td>
+      <td><span class="badge badge-rose">${g.categoria}</span></td>
+      <td>${g.fornecedor || '-'}</td>
+      <td>${fmtDate(g.vencimento)}</td>
+      <td><strong>${fmt(g.valor)}</strong></td>
+      <td>
+        <button class="badge ${badges[g.status]||'badge-gray'}" onclick="toggleGastoStatus('${g.id}')" style="cursor:pointer;border:none">
+          ${labels[g.status]||g.status}
+        </button>
+      </td>
+      <td><button class="btn btn-danger btn-sm" onclick="removeGasto('${g.id}')">✕</button></td>
+    </tr>`).join('');
+}
+
+function updateGastos() {
+  const total = state.gastos.reduce((a,g) => a+g.valor, 0);
+  const pago = state.gastos.filter(g=>g.status==='pago').reduce((a,g) => a+g.valor, 0);
+  const pendente = total - pago;
+  const saldo = state.config.orcamento - total;
+
+  document.getElementById('gas-total').textContent = fmt(total);
+  document.getElementById('gas-pago').textContent = fmt(pago);
+  document.getElementById('gas-pendente').textContent = fmt(pendente);
+  const sEl = document.getElementById('gas-saldo');
+  sEl.textContent = fmt(saldo);
+  sEl.className = 'stat-value ' + (saldo >= 0 ? 'green' : 'red');
+}
+
+// ========= CONVIDADOS =========
+function addConvidado() {
+  const nome = document.getElementById('conv-nome').value.trim();
+  const contato = document.getElementById('conv-contato').value.trim();
+  const grupo = document.getElementById('conv-grupo').value;
+  const acomp = parseInt(document.getElementById('conv-acomp').value);
+  const status = document.getElementById('conv-status').value;
+  if (!nome) { alert('Informe o nome do convidado.'); return; }
+  state.convidados.push({ id: uid(), nome, contato, grupo, acomp, status });
+  save(); renderConvidados(); updateAll();
+  document.getElementById('conv-nome').value = '';
+  document.getElementById('conv-contato').value = '';
+}
+
+function removeConvidado(id) {
+  if (!confirm('Remover convidado?')) return;
+  state.convidados = state.convidados.filter(c => c.id !== id);
+  save(); renderConvidados(); updateAll();
+}
+
+function updateStatusConvidado(id, val) {
+  const c = state.convidados.find(x => x.id === id);
+  if (c) { c.status = val; save(); updateAll(); }
+}
+
+function renderConvidados() {
+  const tbody = document.getElementById('conv-tbody');
+  const busca = (document.getElementById('conv-busca').value || '').toLowerCase();
+  const filtGrupo = document.getElementById('conv-filtro-grupo').value;
+  const filtStatus = document.getElementById('conv-filtro-status').value;
+  let convs = state.convidados;
+  if (busca) convs = convs.filter(c => c.nome.toLowerCase().includes(busca));
+  if (filtGrupo) convs = convs.filter(c => c.grupo === filtGrupo);
+  if (filtStatus) convs = convs.filter(c => c.status === filtStatus);
+
+  const statusBadge = { confirmado:'badge-green', aguardando:'badge-gold', recusado:'badge-red' };
+  const statusLabel = { confirmado:'✓ Confirmado', aguardando:'⏳ Aguardando', recusado:'✗ Recusou' };
+
+  if (!convs.length) {
+    tbody.innerHTML = '<tr><td colspan="6"><div class="empty-state">Nenhum convidado encontrado</div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = convs.map(c => `
+    <tr>
+      <td><strong>${c.nome}</strong></td>
+      <td>${c.contato || '-'}</td>
+      <td><span class="badge badge-rose">${c.grupo}</span></td>
+      <td>${c.acomp > 0 ? '+'+c.acomp : '—'}</td>
+      <td>
+        <select class="badge ${statusBadge[c.status]}" onchange="updateStatusConvidado('${c.id}',this.value)"
+          style="border:none;cursor:pointer;background:transparent;font-size:0.75rem;font-weight:500">
+          <option value="confirmado" ${c.status==='confirmado'?'selected':''}>✓ Confirmado</option>
+          <option value="aguardando" ${c.status==='aguardando'?'selected':''}>⏳ Aguardando</option>
+          <option value="recusado" ${c.status==='recusado'?'selected':''}>✗ Recusou</option>
+        </select>
+      </td>
+      <td><button class="btn btn-danger btn-sm" onclick="removeConvidado('${c.id}')">✕</button></td>
+    </tr>`).join('');
+
+  const total = state.convidados.length;
+  const confirmados = state.convidados.filter(c=>c.status==='confirmado').length;
+  const aguardando = state.convidados.filter(c=>c.status==='aguardando').length;
+  const recusados = state.convidados.filter(c=>c.status==='recusado').length;
+  document.getElementById('conv-total').textContent = total;
+  document.getElementById('conv-confirmados').textContent = confirmados;
+  document.getElementById('conv-aguardando').textContent = aguardando;
+  document.getElementById('conv-recusados').textContent = recusados;
+}
+
+// ========= PRESENTES =========
+function addPresente() {
+  const nome = document.getElementById('pres-nome').value.trim();
+  const cat = document.getElementById('pres-cat').value;
+  const valor = parseFloat(document.getElementById('pres-valor-input').value) || 0;
+  const link = document.getElementById('pres-link').value.trim();
+  const obs = document.getElementById('pres-obs').value.trim();
+  if (!nome) { alert('Informe o nome do presente.'); return; }
+  state.presentes.push({ id: uid(), nome, cat, valor, link, obs, status: 'disponivel' });
+  save(); renderPresentes(); updateAll();
+  ['pres-nome','pres-valor-input','pres-link','pres-obs'].forEach(id => document.getElementById(id).value = '');
+}
+
+function removePresente(id) {
+  if (!confirm('Remover presente?')) return;
+  state.presentes = state.presentes.filter(p => p.id !== id);
+  save(); renderPresentes(); updateAll();
+}
+
+function updatePresenteStatus(id, val) {
+  const p = state.presentes.find(x => x.id === id);
+  if (p) { p.status = val; save(); updateAll(); renderPresentes(); }
+}
+
+const CAT_EMOJI = {
+  'Cozinha':'🍳','Casa':'🏠','Cama, Mesa, Banho':'🛏','Eletrodoméstico':'⚡',
+  'Decoração':'🌸','Lazer':'🎮','Outros':'📦'
+};
+
+function renderPresentes() {
+  const el = document.getElementById('presentes-list');
+  if (!state.presentes.length) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-icon">🎁</div>Nenhum presente na lista</div>';
+    return;
+  }
+  const statusBadge = { disponivel:'badge-gray', reservado:'badge-gold', recebido:'badge-green' };
+  const statusLabel = { disponivel:'Disponível', reservado:'Reservado', recebido:'Recebido ✓' };
+  el.innerHTML = state.presentes.map(p => `
+    <div class="wish-item">
+      <div class="wish-img">${CAT_EMOJI[p.cat]||'🎁'}</div>
+      <div class="wish-info">
+        <div class="wish-name">${p.nome} ${p.link ? '<a href="'+p.link+'" target="_blank" style="color:var(--rose);font-size:0.78rem">🔗 ver</a>' : ''}</div>
+        <div class="wish-price">${p.cat}${p.valor ? ' · ' + fmt(p.valor) : ''}${p.obs ? ' · ' + p.obs : ''}</div>
+      </div>
+      <div class="wish-status">
+        <select class="badge ${statusBadge[p.status]}" onchange="updatePresenteStatus('${p.id}',this.value)"
+          style="border:none;cursor:pointer;background:transparent;font-size:0.75rem;font-weight:500">
+          <option value="disponivel" ${p.status==='disponivel'?'selected':''}>Disponível</option>
+          <option value="reservado" ${p.status==='reservado'?'selected':''}>Reservado</option>
+          <option value="recebido" ${p.status==='recebido'?'selected':''}>Recebido ✓</option>
+        </select>
+        <button class="btn btn-danger btn-sm" onclick="removePresente('${p.id}')">✕</button>
+      </div>
+    </div>`).join('');
+
+  document.getElementById('pres-total').textContent = state.presentes.length;
+  document.getElementById('pres-recebidos').textContent = state.presentes.filter(p=>p.status==='recebido').length;
+  document.getElementById('pres-reservados').textContent = state.presentes.filter(p=>p.status==='reservado').length;
+  document.getElementById('pres-valor').textContent = fmt(state.presentes.reduce((a,p) => a+(p.valor||0), 0));
+}
+
+// ========= TAREFAS =========
+function addTarefa() {
+  const nome = document.getElementById('tar-nome').value.trim();
+  const cat = document.getElementById('tar-cat').value;
+  const data = document.getElementById('tar-data').value;
+  const obs = document.getElementById('tar-obs').value.trim();
+  if (!nome) { alert('Informe a tarefa.'); return; }
+  state.tarefas.push({ id: uid(), nome, cat, data, obs, feita: false });
+  save(); renderTarefas(); updateAll();
+  document.getElementById('tar-nome').value = '';
+  document.getElementById('tar-obs').value = '';
+}
+
+function toggleTarefa(id, val) {
+  const t = state.tarefas.find(x => x.id === id);
+  if (t) { t.feita = val; save(); renderTarefas(); updateAll(); }
+}
+
+function removeTarefa(id) {
+  state.tarefas = state.tarefas.filter(t => t.id !== id);
+  save(); renderTarefas(); updateAll();
+}
+
+function renderTarefas() {
+  const el = document.getElementById('tarefas-list');
+  const filtro = document.getElementById('tar-filtro').value;
+  let tarefas = state.tarefas;
+  if (filtro === 'pendente') tarefas = tarefas.filter(t => !t.feita);
+  if (filtro === 'feita') tarefas = tarefas.filter(t => t.feita);
+
+  if (!tarefas.length) {
+    el.innerHTML = '<div class="empty-state"><div class="empty-icon">✅</div>Nenhuma tarefa encontrada</div>';
+  } else {
+    el.innerHTML = tarefas.map(t => `
+      <div class="check-item">
+        <input type="checkbox" ${t.feita?'checked':''} onchange="toggleTarefa('${t.id}',this.checked)">
+        <div class="check-info">
+          <div class="check-title ${t.feita?'done':''}">${t.nome}</div>
+          <div class="check-due">${t.cat}${t.data ? ' · ' + fmtDate(t.data) : ''}${t.obs ? ' · ' + t.obs : ''}</div>
+        </div>
+        <div class="check-actions">
+          <button class="btn btn-danger btn-sm" onclick="removeTarefa('${t.id}')">✕</button>
+        </div>
+      </div>`).join('');
+  }
+
+  const ok = state.tarefas.filter(t=>t.feita).length;
+  const total = state.tarefas.length;
+  const pct = total > 0 ? Math.round(ok/total*100) : 0;
+  document.getElementById('tar-total').textContent = total;
+  document.getElementById('tar-feitas').textContent = ok;
+  document.getElementById('tar-pendentes').textContent = total - ok;
+  document.getElementById('tar-pct').textContent = pct + '%';
+}
+
+function adicionarTarefasPadrao() {
+  if (state.tarefas.length && !confirm('Isso adicionará as tarefas padrão à lista. Continuar?')) return;
+  const modelo = [
+    { nome: 'Definir data e local da cerimônia', cat: '📍 Venue', data: '', obs: '12 meses antes' },
+    { nome: 'Fechar contrato do espaço/buffet', cat: '🍽 Buffet', data: '', obs: '10-12 meses antes' },
+    { nome: 'Contratar fotógrafo e videomaker', cat: '📸 Foto e Vídeo', data: '', obs: '10-12 meses antes' },
+    { nome: 'Contratar banda ou DJ', cat: '🎵 Música', data: '', obs: '8-10 meses antes' },
+    { nome: 'Escolher e comprar vestido/traje', cat: '👗 Vestuário', data: '', obs: '8-10 meses antes' },
+    { nome: 'Montar lista de convidados', cat: '💌 Convites', data: '', obs: '8 meses antes' },
+    { nome: 'Contratar decorador ou empresa', cat: '💐 Decoração', data: '', obs: '8 meses antes' },
+    { nome: 'Separar documentos para o cartório', cat: '📋 Burocracia', data: '', obs: '6 meses antes' },
+    { nome: 'Fazer habilitação no cartório', cat: '📋 Burocracia', data: '', obs: '6 meses antes' },
+    { nome: 'Enviar convites formais', cat: '💌 Convites', data: '', obs: '4-6 meses antes' },
+    { nome: 'Montar lista de presentes', cat: '📦 Outros', data: '', obs: '4-6 meses antes' },
+    { nome: 'Contratar cerimonialista', cat: '💈 Beleza', data: '', obs: '4-6 meses antes' },
+    { nome: 'Planejar lua de mel', cat: '🏖 Lua de Mel', data: '', obs: '4 meses antes' },
+    { nome: 'Marcar prova do vestido/traje', cat: '👗 Vestuário', data: '', obs: '3 meses antes' },
+    { nome: 'Contratar maquiagem e cabelo', cat: '💈 Beleza', data: '', obs: '3 meses antes' },
+    { nome: 'Confirmar confirmações de presença', cat: '💌 Convites', data: '', obs: '1-2 meses antes' },
+    { nome: 'Definir seating chart (lugares na mesa)', cat: '📋 Burocracia', data: '', obs: '1 mês antes' },
+    { nome: 'Fazer teste de maquiagem e cabelo', cat: '💈 Beleza', data: '', obs: '1 mês antes' },
+    { nome: 'Preparar envelopes e lembranças', cat: '💌 Convites', data: '', obs: '2 semanas antes' },
+    { nome: 'Reunião final com todos os fornecedores', cat: '📦 Outros', data: '', obs: '1 semana antes' },
+    { nome: 'Confirmar horários e logística do dia', cat: '✈️ Transporte', data: '', obs: '3 dias antes' },
+    { nome: 'Descansar e curtir o grande dia! 💕', cat: '📦 Outros', data: '', obs: 'No dia' },
+  ];
+  modelo.forEach(t => state.tarefas.push({ id: uid(), nome: t.nome, cat: t.cat, data: t.data, obs: t.obs, feita: false }));
+  save(); renderTarefas(); updateAll();
+}
+
+// ========= DESAFIO 200 DEPOSITOS =========
+function renderDesafioGrid() {
+  const checked = state.desafio || [];
+  for (let i = 1; i <= 200; i++) {
+    const btn = document.getElementById('db-' + i);
+    if (!btn) continue;
+    const done = checked.includes(i);
+    btn.style.background = done ? '#C8707A' : '#FFFFFF';
+    btn.style.borderColor = done ? '#C8707A' : '#E8D5D7';
+    btn.style.color = done ? '#FFFFFF' : '#2C1F20';
+    btn.style.fontWeight = done ? '600' : '400';
+    btn.style.transform = done ? 'scale(0.95)' : 'scale(1)';
+  }
+  updateDesafio();
+}
+
+function toggleDesafio(n) {
+  if (!state.desafio) state.desafio = [];
+  const idx = state.desafio.indexOf(n);
+  if (idx >= 0) state.desafio.splice(idx, 1);
+  else state.desafio.push(n);
+  save();
+  renderDesafioGrid();
+}
+
+function updateDesafio() {
+  const meta = 20000;
+  const checked = state.desafio || [];
+  const total = checked.reduce((a, n) => a + n, 0);
+  const falta = Math.max(0, meta - total);
+  const pct = meta > 0 ? Math.min(100, Math.round(total / meta * 100)) : 0;
+
+  const el = (id) => document.getElementById(id);
+  if (el('des-feitos')) el('des-feitos').textContent = checked.length + ' / 200';
+  if (el('des-guardado')) el('des-guardado').textContent = 'R$ ' + total.toLocaleString('pt-BR', {minimumFractionDigits:2});
+  if (el('des-meta-label')) el('des-meta-label').textContent = 'R$ ' + meta.toLocaleString('pt-BR', {minimumFractionDigits:2});
+  if (el('des-falta')) el('des-falta').textContent = 'R$ ' + falta.toLocaleString('pt-BR', {minimumFractionDigits:2});
+  if (el('des-pct')) el('des-pct').textContent = pct + '%';
+  if (el('des-bar')) el('des-bar').style.width = pct + '%';
+}
+
+function resetDesafio() {
+  if (!confirm('Resetar todos os depositos marcados?')) return;
+  state.desafio = [];
+  save();
+  renderDesafioGrid();
+}
+
+// ========= RESET =========
+function resetarTudo() {
+  if (!confirm('Tem certeza? Todos os dados serão apagados.')) return;
+  state = { config:{noiva:'Evyllyn',noivo:'José',data:'',local:'',orcamento:0}, receitas:[], gastos:[], convidados:[], presentes:[], tarefas:[], notas:'', desafio:[] };
+  save(); loadConfig(); updateAll();
+  alert('Dados apagados.');
+}
+
+// ========= UPDATE ALL =========
+function updateAll() {
+  updateCountdown();
+  updateOverview();
+  updateFinanceiro();
+  updateGastos();
+  renderReceitas();
+  renderGastos();
+  renderConvidados();
+  renderPresentes();
+  renderTarefas();
+  renderDesafioGrid();
+}
+
+// ========= INIT =========
+load(); // connects to Firebase and sets up real-time sync
+
+// ========= EXPOSE FUNCTIONS TO GLOBAL SCOPE (needed for onclick in HTML) =========
+window.showSection = showSection;
+window.salvarConfig = salvarConfig;
+window.saveNotes = saveNotes;
+window.addReceita = addReceita;
+window.removeReceita = removeReceita;
+window.addGasto = addGasto;
+window.removeGasto = removeGasto;
+window.toggleGastoStatus = toggleGastoStatus;
+window.renderGastos = renderGastos;
+window.addConvidado = addConvidado;
+window.removeConvidado = removeConvidado;
+window.updateStatusConvidado = updateStatusConvidado;
+window.renderConvidados = renderConvidados;
+window.addPresente = addPresente;
+window.removePresente = removePresente;
+window.updatePresenteStatus = updatePresenteStatus;
+window.addTarefa = addTarefa;
+window.toggleTarefa = toggleTarefa;
+window.removeTarefa = removeTarefa;
+window.renderTarefas = renderTarefas;
+window.adicionarTarefasPadrao = adicionarTarefasPadrao;
+window.toggleDesafio = toggleDesafio;
+window.renderDesafioGrid = renderDesafioGrid;
+window.updateDesafio = updateDesafio;
+window.resetDesafio = resetDesafio;
+window.toggleTarefaOv = toggleTarefaOv;
+</script>
+</body>
+</html>
